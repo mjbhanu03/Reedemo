@@ -1,0 +1,1988 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Reedemo API Documentation",
+    "version": "1.0.0",
+    "description": "API documentation for Reedemo application with Super Admin, Admin, and User endpoints"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4001",
+      "description": "Development server"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "api-key"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "-1"
+          },
+          "message": {
+            "type": "string",
+            "example": "Error message"
+          },
+          "data": {
+            "type": "object",
+            "example": {}
+          }
+        }
+      },
+      "Success": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "1"
+          },
+          "message": {
+            "type": "string",
+            "example": "Success message"
+          },
+          "data": {
+            "type": "object",
+            "description": "Response data"
+          }
+        }
+      },
+      "Admin": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "username": { "type": "string", "example": "admin_user" },
+          "email": { "type": "string", "example": "admin@example.com" },
+          "role": { "type": "string", "example": "admin" },
+          "is_active": { "type": "integer", "example": 1 },
+          "is_delete": { "type": "integer", "example": 0 }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Restaurant" },
+          "image_path": { "type": "string", "example": "path/to/image.jpg" },
+          "is_active": { "type": "integer", "example": 1 },
+          "is_delete": { "type": "integer", "example": 0 }
+        }
+      },
+      "Amenity": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "WiFi" },
+          "image_path": { "type": "string", "example": "path/to/image.jpg" },
+          "is_active": { "type": "integer", "example": 1 },
+          "is_delete": { "type": "integer", "example": 0 }
+        }
+      },
+      "Interest": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Food" },
+          "is_active": { "type": "integer", "example": 1 },
+          "is_delete": { "type": "integer", "example": 0 }
+        }
+      },
+      "Merchant": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "merchant_name": { "type": "string", "example": "Sample Restaurant" },
+          "logo_image": { "type": "string", "example": "path/to/logo.jpg" },
+          "cover_image": { "type": "string", "example": "path/to/cover.jpg" },
+          "latitude": { "type": "number", "example": 40.7128 },
+          "longitude": { "type": "number", "example": -74.0060 },
+          "address": { "type": "string", "example": "123 Main St, City, State" },
+          "email": { "type": "string", "example": "merchant@example.com" },
+          "country_code": { "type": "string", "example": "+1" },
+          "mobile_number": { "type": "string", "example": "1234567890" },
+          "about_description": { "type": "string", "example": "A great restaurant" },
+          "category_id": { "type": "integer", "example": 1 },
+          "is_active": { "type": "integer", "example": 1 },
+          "is_delete": { "type": "integer", "example": 0 },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "media_url": { "type": "string", "example": "path/to/media.jpg" }
+              }
+            }
+          },
+          "timings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": { "type": "string", "example": "mon" },
+                "start_time": { "type": "string", "example": "09:00" },
+                "end_time": { "type": "string", "example": "18:00" },
+                "is_opened": { "type": "integer", "example": 1 }
+              }
+            }
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amenities_name": { "type": "string", "example": "WiFi" },
+                "amenities_image": { "type": "string", "example": "path/to/amenity.jpg" }
+              }
+            }
+          }
+        }
+      },
+      "Voucher": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "merchant_id": { "type": "integer", "example": 1 },
+          "voucher_name": { "type": "string", "example": "Discount Voucher" },
+          "voucher_description": { "type": "string", "example": "Get 20% off" },
+          "voucher_code": { "type": "string", "example": "DISC20" },
+          "expiry_date": { "type": "string", "format": "date", "example": "2024-12-31" },
+          "image_path": { "type": "string", "example": "path/to/voucher.jpg" },
+          "discount_type": { "type": "string", "example": "percentage" },
+          "discount_amount": { "type": "number", "example": 20 },
+          "is_active": { "type": "integer", "example": 1 },
+          "is_delete": { "type": "integer", "example": 0 }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "email": { "type": "string", "example": "user@example.com" },
+          "first_name": { "type": "string", "example": "John" },
+          "last_name": { "type": "string", "example": "Doe" },
+          "country_code": { "type": "string", "example": "+1" },
+          "mobile_number": { "type": "string", "example": "1234567890" },
+          "login_type": { "type": "string", "example": "email" },
+          "profile_image": { "type": "string", "example": "path/to/profile.jpg" },
+          "is_active": { "type": "integer", "example": 1 },
+          "is_delete": { "type": "integer", "example": 0 }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/superadmin/v1/auth/signin": {
+      "post": {
+        "tags": ["Super Admin Authentication"],
+        "summary": "Super Admin Sign In",
+        "description": "Authenticates a super admin user and returns a JWT token",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["field", "password", "device_token", "device_type", "device_name", "device_model", "os_version", "uuid", "ip"],
+                "properties": {
+                  "field": { "type": "string", "description": "Username or email of the super admin", "example": "admin@example.com" },
+                  "password": { "type": "string", "description": "Password for authentication", "example": "password123" },
+                  "device_token": { "type": "string", "description": "Device token for push notifications", "example": "device_token_123" },
+                  "device_type": { "type": "string", "description": "Type of device (e.g., android, ios)", "example": "android" },
+                  "device_name": { "type": "string", "description": "Name of the device", "example": "Samsung Galaxy" },
+                  "device_model": { "type": "string", "description": "Model of the device", "example": "SM-G998B" },
+                  "os_version": { "type": "number", "description": "OS version of the device", "example": 11 },
+                  "uuid": { "type": "string", "description": "Unique device identifier", "example": "uuid-12345" },
+                  "ip": { "type": "string", "description": "IP address of the device", "example": "192.168.1.1" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "admin": { "type": "array", "items": {"$ref": "#/components/schemas/Admin"} },
+                            "token": { "type": "string", "example": "jwt_token_here" }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/admin/createAdmin": {
+      "post": {
+        "tags": ["Super Admin Admin Management"],
+        "summary": "Create Admin",
+        "description": "Creates a new admin user (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "email", "password"],
+                "properties": {
+                  "username": { "type": "string", "description": "Username for the admin", "example": "new_admin" },
+                  "email": { "type": "string", "description": "Email address for the admin", "example": "admin@example.com" },
+                  "password": { "type": "string", "description": "Password for the admin", "example": "securepassword123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Admin created successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/admin/fetchAllAdmin": {
+      "post": {
+        "tags": ["Super Admin Admin Management"],
+        "summary": "Fetch All Admins",
+        "description": "Retrieves a paginated list of all admin users (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "page": { "type": "integer", "description": "Page number for pagination", "example": 1 },
+                  "limit": { "type": "integer", "description": "Number of records per page", "example": 10 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Admins fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Admin"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/admin/editAdmin": {
+      "put": {
+        "tags": ["Super Admin Admin Management"],
+        "summary": "Edit Admin",
+        "description": "Updates an existing admin user (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["admin_id"],
+                "properties": {
+                  "admin_id": { "type": "integer", "description": "ID of the admin to edit", "example": 1 },
+                  "username": { "type": "string", "description": "New username for the admin", "example": "updated_admin" },
+                  "email": { "type": "string", "description": "New email for the admin", "example": "updated@example.com" },
+                  "password": { "type": "string", "description": "New password for the admin", "example": "newpassword123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Admin updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/admin/deleteAdmin": {
+      "delete": {
+        "tags": ["Super Admin Admin Management"],
+        "summary": "Delete Admin",
+        "description": "Deletes an admin user (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["admin_id"],
+                "properties": {
+                  "admin_id": { "type": "integer", "description": "ID of the admin to delete", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Admin deleted successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/category/createCategory": {
+      "post": {
+        "tags": ["Super Admin Category Management"],
+        "summary": "Create Category",
+        "description": "Creates a new merchant category (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "image_path"],
+                "properties": {
+                  "name": { "type": "string", "description": "Name of the category", "example": "Restaurant" },
+                  "image_path": { "type": "string", "description": "Path to the category image", "example": "uploads/categories/restaurant.jpg" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Category created successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/category/fetchCategoryList": {
+      "get": {
+        "tags": ["Super Admin Category Management"],
+        "summary": "Fetch Category List",
+        "description": "Retrieves all merchant categories (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Categories fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Category"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/category/updateCategory": {
+      "post": {
+        "tags": ["Super Admin Category Management"],
+        "summary": "Update Category",
+        "description": "Updates an existing merchant category (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["category_id"],
+                "properties": {
+                  "category_id": { "type": "integer", "description": "ID of the category to update", "example": 1 },
+                  "name": { "type": "string", "description": "New name for the category", "example": "Fine Dining" },
+                  "image_path": { "type": "string", "description": "New image path for the category", "example": "uploads/categories/fine_dining.jpg" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Category updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/category/deleteCategory/{category_id}": {
+      "get": {
+        "tags": ["Super Admin Category Management"],
+        "summary": "Delete Category",
+        "description": "Deletes a merchant category (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "ID of the category to delete",
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": { "description": "Category deleted successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/amenity/createAmenity": {
+      "post": {
+        "tags": ["Super Admin Amenity Management"],
+        "summary": "Create Amenity",
+        "description": "Creates a new amenity (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "image_path"],
+                "properties": {
+                  "name": { "type": "string", "description": "Name of the amenity", "example": "WiFi" },
+                  "image_path": { "type": "string", "description": "Path to the amenity image", "example": "uploads/amenities/wifi.jpg" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Amenity created successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/amenity/fetchAmenityList": {
+      "get": {
+        "tags": ["Super Admin Amenity Management"],
+        "summary": "Fetch Amenity List",
+        "description": "Retrieves all amenities (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Amenities fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Amenity"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/amenity/updateAmenity": {
+      "post": {
+        "tags": ["Super Admin Amenity Management"],
+        "summary": "Update Amenity",
+        "description": "Updates an existing amenity (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["amenity_id"],
+                "properties": {
+                  "amenity_id": { "type": "integer", "description": "ID of the amenity to update", "example": 1 },
+                  "name": { "type": "string", "description": "New name for the amenity", "example": "Free WiFi" },
+                  "image_path": { "type": "string", "description": "New image path for the amenity", "example": "uploads/amenities/free_wifi.jpg" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Amenity updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/amenity/deleteAmenity/{amenity_id}": {
+      "get": {
+        "tags": ["Super Admin Amenity Management"],
+        "summary": "Delete Amenity",
+        "description": "Deletes an amenity (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "amenity_id",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "ID of the amenity to delete",
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": { "description": "Amenity deleted successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/interest/createInterest": {
+      "post": {
+        "tags": ["Super Admin Interest Management"],
+        "summary": "Create Interest",
+        "description": "Creates a new user interest (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": { "type": "string", "description": "Name of the interest", "example": "Food" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Interest created successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/interest/fetchInterestList": {
+      "get": {
+        "tags": ["Super Admin Interest Management"],
+        "summary": "Fetch Interest List",
+        "description": "Retrieves all user interests (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Interests fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Interest"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/interest/updateInterest": {
+      "post": {
+        "tags": ["Super Admin Interest Management"],
+        "summary": "Update Interest",
+        "description": "Updates an existing user interest (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["interest_id"],
+                "properties": {
+                  "interest_id": { "type": "integer", "description": "ID of the interest to update", "example": 1 },
+                  "name": { "type": "string", "description": "New name for the interest", "example": "Cuisine" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Interest updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/superadmin/v1/interest/deleteInterest/{interest_id}": {
+      "get": {
+        "tags": ["Super Admin Interest Management"],
+        "summary": "Delete Interest",
+        "description": "Deletes a user interest (requires Super Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "interest_id",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "ID of the interest to delete",
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": { "description": "Interest deleted successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/auth/signin": {
+      "post": {
+        "tags": ["Admin Authentication"],
+        "summary": "Admin Sign In",
+        "description": "Authenticates an admin user and returns a JWT token",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["field", "password", "device_token", "device_type", "device_name", "device_model", "os_version", "uuid", "ip"],
+                "properties": {
+                  "field": { "type": "string", "description": "Username or email of the admin", "example": "admin@example.com" },
+                  "password": { "type": "string", "description": "Password for authentication", "example": "password123" },
+                  "device_token": { "type": "string", "description": "Device token for push notifications", "example": "device_token_123" },
+                  "device_type": { "type": "string", "description": "Type of device (e.g., android, ios)", "example": "android" },
+                  "device_name": { "type": "string", "description": "Name of the device", "example": "Samsung Galaxy" },
+                  "device_model": { "type": "string", "description": "Model of the device", "example": "SM-G998B" },
+                  "os_version": { "type": "number", "description": "OS version of the device", "example": 11 },
+                  "uuid": { "type": "string", "description": "Unique device identifier", "example": "uuid-12345" },
+                  "ip": { "type": "string", "description": "IP address of the device", "example": "192.168.1.1" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "admin": { "type": "array", "items": {"$ref": "#/components/schemas/Admin"} },
+                            "token": { "type": "string", "example": "jwt_token_here" }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/auth/logout": {
+      "get": {
+        "tags": ["Admin Authentication"],
+        "summary": "Admin Logout",
+        "description": "Logs out an admin user by invalidating their token",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": { "description": "Successfully logged out", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/merchant/createMerchant": {
+      "post": {
+        "tags": ["Admin Merchant Management"],
+        "summary": "Create Merchant",
+        "description": "Creates a new merchant with all details (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["merchant_name", "logo_image", "cover_image", "latitude", "longitude", "address", "email", "country_code", "mobile_number", "about_description", "category_id", "amenities", "media", "timings"],
+                "properties": {
+                  "merchant_name": { "type": "string", "description": "Name of the merchant", "example": "Sample Restaurant" },
+                  "logo_image": { "type": "string", "description": "Path to the merchant logo", "example": "uploads/merchants/logo.jpg" },
+                  "cover_image": { "type": "string", "description": "Path to the merchant cover image", "example": "uploads/merchants/cover.jpg" },
+                  "latitude": { "type": "number", "description": "Latitude coordinate", "example": 40.7128 },
+                  "longitude": { "type": "number", "description": "Longitude coordinate", "example": -74.0060 },
+                  "address": { "type": "string", "description": "Full address of the merchant", "example": "123 Main St, City, State" },
+                  "email": { "type": "string", "description": "Email address", "example": "merchant@example.com" },
+                  "country_code": { "type": "string", "description": "Country code for phone number", "example": "+1" },
+                  "mobile_number": { "type": "string", "description": "Mobile phone number", "example": "1234567890" },
+                  "about_description": { "type": "string", "description": "Description about the merchant", "example": "A great restaurant serving delicious food" },
+                  "category_id": { "type": "integer", "description": "ID of the merchant category", "example": 1 },
+                  "amenities": { "type": "array", "description": "Array of amenity IDs", "items": { "type": "integer" }, "example": [1, 2, 3] },
+                  "media": { "type": "array", "description": "Array of media URLs", "items": { "type": "string" }, "example": ["uploads/media/image1.jpg", "uploads/media/image2.jpg"] },
+                  "timings": {
+                    "type": "array",
+                    "description": "Array of operating hours for each day",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "day": { "type": "string", "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "example": "mon" },
+                        "start_time": { "type": "string", "example": "09:00" },
+                        "end_time": { "type": "string", "example": "18:00" },
+                        "is_opened": { "type": "integer", "enum": [0, 1], "example": 1 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Merchant created successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/merchant/fetchMerchantList": {
+      "get": {
+        "tags": ["Admin Merchant Management"],
+        "summary": "Fetch Merchant List",
+        "description": "Retrieves all merchants created by the admin (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Merchants fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Merchant"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/merchant/deleteMerchant": {
+      "post": {
+        "tags": ["Admin Merchant Management"],
+        "summary": "Delete Merchant",
+        "description": "Deletes a merchant (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["merchant_id"],
+                "properties": {
+                  "merchant_id": { "type": "integer", "description": "ID of the merchant to delete", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Merchant deleted successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/merchant/editMerchant": {
+      "post": {
+        "tags": ["Admin Merchant Management"],
+        "summary": "Edit Merchant",
+        "description": "Updates merchant information (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["merchant_id"],
+                "properties": {
+                  "merchant_id": { "type": "integer", "description": "ID of the merchant to edit", "example": 1 },
+                  "merchant_name": { "type": "string", "description": "New merchant name", "example": "Updated Restaurant" },
+                  "logo_image": { "type": "string", "description": "New logo image path", "example": "uploads/merchants/new_logo.jpg" },
+                  "cover_image": { "type": "string", "description": "New cover image path", "example": "uploads/merchants/new_cover.jpg" },
+                  "latitude": { "type": "number", "description": "New latitude", "example": 40.7128 },
+                  "longitude": { "type": "number", "description": "New longitude", "example": -74.0060 },
+                  "address": { "type": "string", "description": "New address", "example": "456 New St, City, State" },
+                  "email": { "type": "string", "description": "New email", "example": "new@example.com" },
+                  "country_code": { "type": "string", "description": "New country code", "example": "+1" },
+                  "mobile_number": { "type": "string", "description": "New mobile number", "example": "0987654321" },
+                  "about_description": { "type": "string", "description": "New description", "example": "An even better restaurant" },
+                  "category_id": { "type": "integer", "description": "New category ID", "example": 2 },
+                  "amenities": { "type": "array", "description": "New array of amenity IDs", "items": { "type": "integer" }, "example": [1, 2, 4] },
+                  "media": { "type": "array", "description": "New array of media URLs", "items": { "type": "string" }, "example": ["uploads/media/new1.jpg", "uploads/media/new2.jpg"] },
+                  "timings": {
+                    "type": "array",
+                    "description": "New operating hours",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "day": { "type": "string", "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "example": "mon" },
+                        "start_time": { "type": "string", "example": "10:00" },
+                        "end_time": { "type": "string", "example": "20:00" },
+                        "is_opened": { "type": "integer", "enum": [0, 1], "example": 1 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Merchant updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/merchant/insertMedia": {
+      "post": {
+        "tags": ["Admin Merchant Management"],
+        "summary": "Insert Merchant Media",
+        "description": "Adds media to a merchant (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["merchant_id", "media_url"],
+                "properties": {
+                  "merchant_id": { "type": "integer", "description": "ID of the merchant", "example": 1 },
+                  "media_url": { "type": "string", "description": "URL of the media to add", "example": "uploads/media/new_image.jpg" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Media added successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/merchant/deleteMedia": {
+      "post": {
+        "tags": ["Admin Merchant Management"],
+        "summary": "Delete Merchant Media",
+        "description": "Removes media from a merchant (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["media_id"],
+                "properties": {
+                  "media_id": { "type": "integer", "description": "ID of the media to delete", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Media deleted successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/voucher/createVoucher": {
+      "post": {
+        "tags": ["Admin Voucher Management"],
+        "summary": "Create Voucher",
+        "description": "Creates a new voucher for a merchant (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["merchant_id", "voucher_name", "voucher_description", "voucher_code", "expiry_date", "image_path", "discount_type", "discount_amount"],
+                "properties": {
+                  "merchant_id": { "type": "integer", "description": "ID of the merchant", "example": 1 },
+                  "voucher_name": { "type": "string", "description": "Name of the voucher", "example": "20% Off Special" },
+                  "voucher_description": { "type": "string", "description": "Description of the voucher", "example": "Get 20% off on all items" },
+                  "voucher_code": { "type": "string", "description": "Unique voucher code", "example": "DISC20" },
+                  "expiry_date": { "type": "string", "format": "date", "description": "Expiry date of the voucher", "example": "2024-12-31" },
+                  "image_path": { "type": "string", "description": "Path to voucher image", "example": "uploads/vouchers/discount.jpg" },
+                  "discount_type": { "type": "string", "enum": ["percentage", "flat"], "description": "Type of discount", "example": "percentage" },
+                  "discount_amount": { "type": "number", "description": "Amount of discount", "example": 20 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Voucher created successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/voucher/fetchVoucherList": {
+      "get": {
+        "tags": ["Admin Voucher Management"],
+        "summary": "Fetch Voucher List",
+        "description": "Retrieves all vouchers created by the admin (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Vouchers fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Voucher"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/voucher/deleteVoucher/{voucher_id}": {
+      "get": {
+        "tags": ["Admin Voucher Management"],
+        "summary": "Delete Voucher",
+        "description": "Deletes a voucher (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "voucher_id",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "ID of the voucher to delete",
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": { "description": "Voucher deleted successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/admin/v1/voucher/updateVoucher": {
+      "post": {
+        "tags": ["Admin Voucher Management"],
+        "summary": "Update Voucher",
+        "description": "Updates an existing voucher (requires Admin authentication)",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["voucher_id"],
+                "properties": {
+                  "voucher_id": { "type": "integer", "description": "ID of the voucher to update", "example": 1 },
+                  "merchant_id": { "type": "integer", "description": "New merchant ID", "example": 2 },
+                  "voucher_name": { "type": "string", "description": "New voucher name", "example": "30% Off Special" },
+                  "voucher_description": { "type": "string", "description": "New voucher description", "example": "Get 30% off on all items" },
+                  "voucher_code": { "type": "string", "description": "New voucher code", "example": "DISC30" },
+                  "expiry_date": { "type": "string", "format": "date", "description": "New expiry date", "example": "2024-12-31" },
+                  "image_path": { "type": "string", "description": "New image path", "example": "uploads/vouchers/new_discount.jpg" },
+                  "discount_type": { "type": "string", "enum": ["percentage", "flat"], "description": "New discount type", "example": "percentage" },
+                  "discount_amount": { "type": "number", "description": "New discount amount", "example": 30 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Voucher updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/signup": {
+      "post": {
+        "tags": ["User Authentication"],
+        "summary": "User Sign Up",
+        "description": "Registers a new user account",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "login_type"],
+                "properties": {
+                  "email": { "type": "string", "format": "email", "description": "User's email address", "example": "user@example.com" },
+                  "password": { "type": "string", "description": "User's password (optional for social login)", "example": "password123" },
+                  "country_code": { "type": "string", "description": "Country code for phone number", "example": "+1" },
+                  "mobile_number": { "type": "string", "description": "User's mobile number", "example": "1234567890" },
+                  "first_name": { "type": "string", "description": "User's first name", "example": "John" },
+                  "last_name": { "type": "string", "description": "User's last name", "example": "Doe" },
+                  "login_type": { "type": "string", "description": "Type of login (email, google, facebook, etc.)", "example": "email" },
+                  "profile_image": { "type": "string", "format": "uri", "description": "URL to user's profile image", "example": "https://example.com/profile.jpg" },
+                  "social_id": { "type": "string", "description": "Social media ID for social login", "example": "social_id_123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "User registered successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/validateOtp": {
+      "post": {
+        "tags": ["User Authentication"],
+        "summary": "Validate OTP",
+        "description": "Validates the OTP sent to user's email or phone",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["field", "otp", "country_code", "otp_purpose"],
+                "properties": {
+                  "field": { "type": "number", "description": "The field value (email or phone) where OTP was sent", "example": "user@example.com" },
+                  "otp": { "type": "number", "description": "The OTP received", "example": 123456 },
+                  "country_code": { "type": "string", "description": "Country code for phone verification", "example": "+1" },
+                  "otp_purpose": { "type": "string", "description": "Purpose of the OTP (signup, login, etc.)", "example": "signup" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OTP validated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "422": { "description": "Validation error or invalid OTP", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/generateOtp": {
+      "post": {
+        "tags": ["User Authentication"],
+        "summary": "Generate OTP",
+        "description": "Generates and sends OTP to user's email or phone",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["otp_purpose", "field"],
+                "properties": {
+                  "otp_purpose": { "type": "string", "description": "Purpose of the OTP", "example": "signup" },
+                  "field": { "type": "string", "description": "Email or phone number to send OTP", "example": "user@example.com" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OTP sent successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/setProfile": {
+      "post": {
+        "tags": ["User Authentication"],
+        "summary": "Set User Profile",
+        "description": "Sets or updates user profile information",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "first_name": { "type": "string", "description": "User's first name", "example": "John" },
+                  "last_name": { "type": "string", "description": "User's last name", "example": "Doe" },
+                  "address": { "type": "string", "description": "User's address", "example": "123 Main St, City, State" },
+                  "dob": { "type": "string", "format": "date", "description": "User's date of birth", "example": "1990-01-01" },
+                  "gender": { "type": "string", "description": "User's gender", "example": "male" },
+                  "profile_image": { "type": "string", "format": "uri", "description": "URL to user's profile image", "example": "https://example.com/profile.jpg" },
+                  "id": { "type": "integer", "description": "User ID (optional, for updating existing profile)", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Profile set successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/fetchInterests": {
+      "get": {
+        "tags": ["User Authentication"],
+        "summary": "Fetch Interests",
+        "description": "Retrieves all available user interests",
+        "security": [{"ApiKeyAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Interests fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Interest"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/setInterests": {
+      "post": {
+        "tags": ["User Authentication"],
+        "summary": "Set User Interests",
+        "description": "Sets user's interests and completes registration/login process",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["user_id", "interests", "device_token", "device_type", "device_name", "device_model", "os_version", "uuid", "ip"],
+                "properties": {
+                  "user_id": { "type": "integer", "description": "User ID", "example": 1 },
+                  "interests": { "type": "array", "description": "Array of interest IDs", "items": { "type": "integer" }, "example": [1, 2, 3] },
+                  "device_token": { "type": "string", "description": "Device token for push notifications", "example": "device_token_123" },
+                  "device_type": { "type": "string", "description": "Type of device", "example": "android" },
+                  "device_name": { "type": "string", "description": "Device name", "example": "Samsung Galaxy" },
+                  "device_model": { "type": "string", "description": "Device model", "example": "SM-G998B" },
+                  "os_version": { "type": "string", "description": "OS version", "example": "11" },
+                  "uuid": { "type": "string", "description": "Device UUID", "example": "uuid-12345" },
+                  "ip": { "type": "string", "description": "Device IP address", "example": "192.168.1.1" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Interests set successfully and user logged in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "user": { "type": "array", "items": {"$ref": "#/components/schemas/User"} },
+                            "token": { "type": "string", "example": "jwt_token_here" }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/signin": {
+      "post": {
+        "tags": ["User Authentication"],
+        "summary": "User Sign In",
+        "description": "Authenticates a user and returns a JWT token",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["device_token", "device_type", "device_name", "device_model", "os_version", "uuid", "ip", "login_type"],
+                "properties": {
+                  "field": { "type": "string", "description": "Email or phone number for login", "example": "user@example.com" },
+                  "password": { "type": "string", "description": "User's password", "example": "password123" },
+                  "device_token": { "type": "string", "description": "Device token for push notifications", "example": "device_token_123" },
+                  "device_type": { "type": "string", "description": "Type of device", "example": "android" },
+                  "device_name": { "type": "string", "description": "Device name", "example": "Samsung Galaxy" },
+                  "device_model": { "type": "string", "description": "Device model", "example": "SM-G998B" },
+                  "os_version": { "type": "string", "description": "OS version", "example": "11" },
+                  "uuid": { "type": "string", "description": "Device UUID", "example": "uuid-12345" },
+                  "ip": { "type": "string", "description": "Device IP address", "example": "192.168.1.1" },
+                  "login_type": { "type": "string", "description": "Type of login", "example": "email" },
+                  "social_id": { "type": "string", "description": "Social media ID for social login", "example": "social_id_123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "user": { "type": "array", "items": {"$ref": "#/components/schemas/User"} },
+                            "token": { "type": "string", "example": "jwt_token_here" }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/auth/logout": {
+      "post": {
+        "tags": ["User Authentication"],
+        "summary": "User Logout",
+        "description": "Logs out a user by invalidating their token",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["token"],
+                "properties": {
+                  "token": { "type": "string", "description": "User's JWT token to invalidate", "example": "jwt_token_here" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Successfully logged out", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Invalid API Key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/updateLocation": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Update User Location",
+        "description": "Updates the user's current location for location-based services",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["latitude", "longitude"],
+                "properties": {
+                  "latitude": { "type": "number", "description": "User's latitude coordinate", "example": 40.7128 },
+                  "longitude": { "type": "number", "description": "User's longitude coordinate", "example": -74.0060 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Location updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchNearestVouchers": {
+      "get": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Nearest Vouchers",
+        "description": "Retrieves vouchers from nearby merchants based on user's location",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Nearest vouchers fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Voucher"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchCategories": {
+      "get": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Categories",
+        "description": "Retrieves all available merchant categories",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Categories fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Category"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchTrendingMerchants": {
+      "get": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Trending Merchants",
+        "description": "Retrieves trending merchants based on popularity and ratings",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Trending merchants fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Merchant"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchNearbyMerchants": {
+      "get": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Nearby Merchants",
+        "description": "Retrieves merchants near the user's current location",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Nearby merchants fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Merchant"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/favouriteMerchant": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Favourite/Unfavourite Merchant",
+        "description": "Adds or removes a merchant from user's favourites",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["merchant_id"],
+                "properties": {
+                  "merchant_id": { "type": "integer", "description": "ID of the merchant to favourite/unfavourite", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Merchant favourite status updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/searchMerchants": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Search Merchants",
+        "description": "Searches merchants by name or category",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["search_query"],
+                "properties": {
+                  "search_query": { "type": "string", "description": "Search term for merchant name or category", "example": "restaurant" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Merchants search completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Merchant"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/filterMerchants": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Filter Merchants",
+        "description": "Filters merchants by category, distance, and rating",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category": { "type": "array", "description": "Array of category IDs to filter by", "items": { "type": "integer" }, "example": [1, 2] },
+                  "minDistance": { "type": "number", "description": "Minimum distance in kilometers", "example": 1 },
+                  "maxDistance": { "type": "number", "description": "Maximum distance in kilometers", "example": 10 },
+                  "sort_by": { "type": "string", "description": "Sort criteria (distance, rating, etc.)", "example": "rating" },
+                  "amenities": { "type": "array", "description": "Array of amenity IDs to filter by", "items": { "type": "integer" }, "example": [1, 3] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Merchants filtered successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "type": "array", "items": {"$ref": "#/components/schemas/Merchant"} }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchMerchantDetails": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Merchant Details",
+        "description": "Retrieves detailed information about a specific merchant",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "integer", "description": "ID of the merchant", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Merchant details fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "$ref": "#/components/schemas/Merchant" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchVoucher": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Voucher Details",
+        "description": "Retrieves detailed information about a specific voucher",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "integer", "description": "ID of the voucher", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Voucher details fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "$ref": "#/components/schemas/Voucher" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchMerchantReviews": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Merchant Reviews",
+        "description": "Retrieves reviews and ratings for a specific merchant",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "integer", "description": "ID of the merchant", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Merchant reviews fetched successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchSingleVoucher": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Single Voucher",
+        "description": "Retrieves detailed information about a single voucher",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "integer", "description": "ID of the voucher", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Voucher details fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": { "$ref": "#/components/schemas/Voucher" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/insertRatingReview": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Insert Rating and Review",
+        "description": "Adds a rating and review for a merchant",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["merchant_id", "rating"],
+                "properties": {
+                  "merchant_id": { "type": "integer", "description": "ID of the merchant to review", "example": 1 },
+                  "rating": { "type": "number", "minimum": 1, "maximum": 5, "description": "Rating from 1 to 5", "example": 4 },
+                  "comment": { "type": "string", "description": "Optional review comment", "example": "Great food and service!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Rating and review added successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/favouriteVoucher": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Favourite/Unfavourite Voucher",
+        "description": "Adds or removes a voucher from user's favourites",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["voucher_id"],
+                "properties": {
+                  "voucher_id": { "type": "integer", "description": "ID of the voucher to favourite/unfavourite", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Voucher favourite status updated successfully", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Success"}}} },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    },
+    "/user/v1/merchant/fetchFavourites": {
+      "post": {
+        "tags": ["User Merchant Operations"],
+        "summary": "Fetch Favourites",
+        "description": "Retrieves user's favourite merchants or vouchers",
+        "security": [{"ApiKeyAuth": []}, {"BearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["tab"],
+                "properties": {
+                  "tab": { "type": "string", "enum": ["merchants", "vouchers"], "description": "Type of favourites to fetch", "example": "merchants" },
+                  "page": { "type": "integer", "minimum": 1, "default": 1, "description": "Page number for pagination", "example": 1 },
+                  "size": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10, "description": "Number of items per page", "example": 10 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Favourites fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Success"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "oneOf": [
+                              {"$ref": "#/components/schemas/Merchant"},
+                              {"$ref": "#/components/schemas/Voucher"}
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Invalid API Key or Token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "422": { "description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} },
+          "500": { "description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}} }
+        }
+      }
+    }
+  }
+}
